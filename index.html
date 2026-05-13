@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Developer Roadmap - 2024</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #4facfe;
+            --warning: #fa709a;
+            --dark: #0f0f1e;
+            --light: #f8f9ff;
+            --card-bg: #1a1a2e;
+            --border: #16213e;
+            --text: #e0e0e0;
+            --text-dark: #0a0a14;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, var(--light) 0%, #f0f0f8 100%);
+            color: var(--text-dark);
+        }
+
+        body.light-mode .card,
+        body.light-mode .phase {
+            background: white;
+            color: var(--text-dark);
+            border-color: #e0e0e0;
+        }
+
+        body.light-mode .header,
+        body.light-mode .nav {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #e0e0e0;
+        }
+
+        body.light-mode .phase::before {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        /* Header Section */
+        .header {
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--border);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .header-left h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .header-left p {
+            color: var(--text);
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-control {
+            padding: 0.7rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-control:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-control.active {
+            background: var(--success);
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Navigation Tabs */
+        .nav {
+            display: flex;
+            gap: 1rem;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            margin-bottom: 3rem;
+        }
+
+        .nav-item {
+            padding: 0.7rem 1.5rem;
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            border-color: var(--primary);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .content {
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        /* Roadmap Phases */
+        .roadmap-container {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .roadmap-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), transparent);
+            top: 0;
+        }
+
+        @media (max-width: 768px) {
+            .roadmap-container::before {
+                left: 20px;
+                width: 2px;
+            }
+        }
+
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .phase {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .phase:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .phase:hover::before {
+            transform: scaleX(1);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .phase-number {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .phase-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            flex-grow: 1;
+        }
+
+        .phase-duration {
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .phase-description {
+            color: var(--text);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .skill-item::before {
+            content: '▶';
+            color: var(--primary);
+            font-size: 0.7rem;
+        }
+
+        .phase-toggle {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        .phase-toggle:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .phase-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .phase.expanded .phase-details {
+            max-height: 500px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Project Showcase */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(240, 147, 251, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-card p {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: var(--success);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.2);
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card p {
+            font-size: 0.9rem;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        /* Learning Path */
+        .learning-path {
+            margin-top: 3rem;
+        }
+
+        .path-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .path-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .path-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .path-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .path-difficulty {
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .path-difficulty.beginner {
+            background: rgba(79, 172, 254, 0.2);
+            color: var(--success);
+        }
+
+        .path-difficulty.intermediate {
+            background: rgba(250, 112, 154, 0.2);
+            color: var(--warning);
+        }
+
+        .path-difficulty.advanced {
+            background: rgba(240, 147, 251, 0.2);
+            color: var(--accent);
+        }
+
+        .path-steps {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .step-badge {
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .step-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 5rem;
+            color: var(--text);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-left h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .phases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+
+            .nav-item {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+                max-height: 90vh;
+            }
+
+            .roadmap-container::before {
+                left: 15px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .loading {
+            animation: shimmer 2s infinite;
+        }
+
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--border);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>🚀 GenAI Developer Roadmap</h1>
+                    <p>Your comprehensive guide to mastering Generative AI development</p>
+                </div>
+                <div class="controls">
+                    <button class="btn-control" id="themeToggle" title="Toggle dark/light mode">
+                        🌙 Dark Mode
+                    </button>
+                    <button class="btn-control" id="expandAll">
+                        ⬇️ Expand All
+                    </button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav">
+        <div class="container" style="display: flex; gap: 1rem; width: 100%; overflow-x: auto;">
+            <button class="nav-item active" data-section="roadmap">📚 Full Roadmap</button>
+            <button class="nav-item" data-section="quick-path">⚡ Quick Start</button>
+            <button class="nav-item" data-section="projects">🛠️ Projects</button>
+            <button class="nav-item" data-section="resources">📖 Resources</button>
+            <button class="nav-item" data-section="tips">💡 Pro Tips</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container content">
+
+        <!-- ROADMAP SECTION -->
+        <section class="section active" id="roadmap">
+            <div class="section-title">
+                <div class="section-icon">📍</div>
+                <span>Complete Learning Journey</span>
+            </div>
+
+            <div class="roadmap-container">
+                <div class="phases-grid">
+                    <!-- Phase 1: Foundation -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">1</div>
+                            <div>
+                                <div class="phase-title">Foundation</div>
+                                <div class="phase-duration">2-3 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Strengthen your mathematical and programming foundation for AI</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Linear Algebra & Calculus</li>
+                            <li class="skill-item">Python & Data Structures</li>
+                            <li class="skill-item">NumPy & Pandas</li>
+                            <li class="skill-item">Statistics & Probability</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Why it matters:</strong> These fundamentals are crucial for understanding how AI models work internally. Master matrix operations, derivatives, and Python's data manipulation libraries.<br><br>
+                            <strong>Recommended resources:</strong> MIT OpenCourseWare, Khan Academy, 3Blue1Brown
+                        </div>
+                    </div>
+
+                    <!-- Phase 2: ML Basics -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">2</div>
+                            <div>
+                                <div class="phase-title">ML Fundamentals</div>
+                                <div class="phase-duration">3-4 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Learn core machine learning concepts and algorithms</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Supervised Learning</li>
+                            <li class="skill-item">Unsupervised Learning</li>
+                            <li class="skill-item">Neural Networks</li>
+                            <li class="skill-item">Scikit-learn & TensorFlow</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Key topics:</strong> Regression, Classification, Clustering, Evaluation metrics, Overfitting & Regularization<br><br>
+                            <strong>Hands-on:</strong> Build classification models and practice hyperparameter tuning
+                        </div>
+                    </div>
+
+                    <!-- Phase 3: Deep Learning -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">3</div>
+                            <div>
+                                <div class="phase-title">Deep Learning</div>
+                                <div class="phase-duration">4-5 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Master neural networks and deep learning architectures</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">CNNs (Computer Vision)</li>
+                            <li class="skill-item">RNNs & LSTMs</li>
+                            <li class="skill-item">Attention Mechanisms</li>
+                            <li class="skill-item">PyTorch Basics</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Core concepts:</strong> Forward/Backward propagation, Activation functions, Optimization algorithms<br><br>
+                            <strong>Project:</strong> Build image classifier with CNN, text classification with RNN
+                        </div>
+                    </div>
+
+                    <!-- Phase 4: Transformers -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">4</div>
+                            <div>
+                                <div class="phase-title">Transformers & LLMs</div>
+                                <div class="phase-duration">3-4 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Dive into Transformer architecture and Large Language Models</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Transformer Architecture</li>
+                            <li class="skill-item">Self-Attention Mechanism</li>
+                            <li class="skill-item">BERT, GPT, T5</li>
+                            <li class="skill-item">HuggingFace Transformers</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Deep dive:</strong> Positional encoding, Multi-head attention, Layer normalization<br><br>
+                            <strong>Practical:</strong> Use pre-trained models, understand token generation, API access to LLMs
+                        </div>
+                    </div>
+
+                    <!-- Phase 5: Prompt Engineering -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">5</div>
+                            <div>
+                                <div class="phase-title">Prompt Engineering</div>
+                                <div class="phase-duration">2 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Master the art of instructing AI models effectively</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Few-shot Learning</li>
+                            <li class="skill-item">Chain-of-Thought</li>
+                            <li class="skill-item">Prompt Templates</li>
+                            <li class="skill-item">API Integration (OpenAI, Anthropic)</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Techniques:</strong> Role-based prompts, Structured outputs, Retrieval augmentation<br><br>
+                            <strong>Build:</strong> Chatbot, Content generator, Code assistant using LLM APIs
+                        </div>
+                    </div>
+
+                    <!-- Phase 6: RAG & Context -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">6</div>
+                            <div>
+                                <div class="phase-title">RAG & Knowledge Bases</div>
+                                <div class="phase-duration">3-4 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Build systems that combine retrieval with generation</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Vector Embeddings</li>
+                            <li class="skill-item">Vector Databases (Pinecone, Weaviate)</li>
+                            <li class="skill-item">RAG Architecture</li>
+                            <li class="skill-item">Semantic Search</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Key skills:</strong> Document chunking, Embedding generation, Retrieval ranking, Context injection<br><br>
+                            <strong>Build:</strong> Document QA system, Personal knowledge base, Enterprise search
+                        </div>
+                    </div>
+
+                    <!-- Phase 7: Fine-tuning -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">7</div>
+                            <div>
+                                <div class="phase-title">Fine-tuning & Adaptation</div>
+                                <div class="phase-duration">3-4 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Customize models for specific domains and tasks</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Supervised Fine-tuning</li>
+                            <li class="skill-item">LoRA & QLoRA</li>
+                            <li class="skill-item">Instruction Tuning</li>
+                            <li class="skill-item">RLHF Basics</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Advanced techniques:</strong> Efficient fine-tuning, Multi-task learning, Domain adaptation<br><br>
+                            <strong>Build:</strong> Custom medical AI, Specialized domain assistant, RLHF implementation
+                        </div>
+                    </div>
+
+                    <!-- Phase 8: Agents & Orchestration -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">8</div>
+                            <div>
+                                <div class="phase-title">AI Agents & Orchestration</div>
+                                <div class="phase-duration">3-4 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Build autonomous agents that can plan and execute</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Agent Frameworks (LangChain, AutoGPT)</li>
+                            <li class="skill-item">Tool Integration & APIs</li>
+                            <li class="skill-item">Memory & Planning</li>
+                            <li class="skill-item">Multi-agent Systems</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Core concepts:</strong> Reasoning loops, Tool calling, Agent state management<br><br>
+                            <strong>Build:</strong> Autonomous assistant, Code generator agent, Research bot
+                        </div>
+                    </div>
+
+                    <!-- Phase 9: Deployment & Production -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">9</div>
+                            <div>
+                                <div class="phase-title">Deployment & MLOps</div>
+                                <div class="phase-duration">3-4 weeks</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Deploy and maintain AI systems in production</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Model Serving (FastAPI, Flask)</li>
+                            <li class="skill-item">Containerization (Docker, Kubernetes)</li>
+                            <li class="skill-item">Monitoring & Logging</li>
+                            <li class="skill-item">MLOps Best Practices</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Production skills:</strong> API design, Rate limiting, Error handling, Performance optimization<br><br>
+                            <strong>Deploy:</strong> LLM API server, Containerized model, Kubernetes cluster
+                        </div>
+                    </div>
+
+                    <!-- Phase 10: Advanced Topics -->
+                    <div class="phase">
+                        <div class="phase-header">
+                            <div class="phase-number">10</div>
+                            <div>
+                                <div class="phase-title">Advanced & Frontier</div>
+                                <div class="phase-duration">Ongoing</div>
+                            </div>
+                        </div>
+                        <p class="phase-description">Explore cutting-edge research and advanced techniques</p>
+                        <ul class="skill-list">
+                            <li class="skill-item">Multimodal Models (GPT-4V, CLIP)</li>
+                            <li class="skill-item">Reasoning & Planning (Chain-of-thought, CoT)</li>
+                            <li class="skill-item">AI Safety & Alignment</li>
+                            <li class="skill-item">Emerging Architectures</li>
+                        </ul>
+                        <button class="phase-toggle">Learn More</button>
+                        <div class="phase-details">
+                            <strong>Future-ready skills:</strong> Multimodal understanding, Complex reasoning, Ethical AI<br><br>
+                            <strong>Research areas:</strong> Vision-language models, Constitutional AI, Scaling laws
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK START SECTION -->
+        <section class="section" id="quick-path">
+            <div class="section-title">
+                <div class="section-icon">⚡</div>
+                <span>Quick Start Paths</span>
+            </div>
+
+            <div class="learning-path">
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🎯 LLM Application Developer</span>
+                        <span class="path-difficulty beginner">Beginner Friendly</span>
+                    </div>
+                    <p style="margin-bottom: 1rem; color: var(--text); opacity: 0.8;">For developers who want to build applications using existing LLMs</p>
+                    <div class="path-steps">
+                        <div class="step-badge">Python Basics</div>
+                        <div class="step-badge">LLM APIs</div>
+                        <div class="step-badge">Prompt Engineering</div>
+                        <div class="step-badge">LangChain</div>
+                        <div class="step-badge">RAG Systems</div>
+                        <div class="step-badge">Deployment</div>
+                    </div>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🔬 ML Engineer & Researcher</span>
+                        <span class="path-difficulty intermediate">Intermediate</span>
+                    </div>
+                    <p style="margin-bottom: 1rem; color: var(--text); opacity: 0.8;">For professionals who want deep understanding and model customization</p>
+                    <div class="path-steps">
+                        <div class="step-badge">Math Fundamentals</div>
+                        <div class="step-badge">Deep Learning</div>
+                        <div class="step-badge">Transformers</div>
+                        <div class="step-badge">Fine-tuning</div>
+                        <div class="step-badge">PyTorch Advanced</div>
+                        <div class="step-badge">Research Papers</div>
+                    </div>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🚀 Full-Stack AI Engineer</span>
+                        <span class="path-difficulty advanced">Advanced</span>
+                    </div>
+                    <p style="margin-bottom: 1rem; color: var(--text); opacity: 0.8;">For architects building end-to-end AI systems</p>
+                    <div class="path-steps">
+                        <div class="step-badge">Complete Roadmap</div>
+                        <div class="step-badge">System Design</div>
+                        <div class="step-badge">MLOps & DevOps</div>
+                        <div class="step-badge">Agent Systems</div>
+                        <div class="step-badge">Performance Tuning</div>
+                        <div class="step-badge">Production Best Practices</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="section" id="projects">
+            <div class="section-title">
+                <div class="section-icon">🛠️</div>
+                <span>Hands-on Projects</span>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-tag">Beginner</div>
+                    <h3>📝 AI Chatbot</h3>
+                    <p>Build a conversational chatbot using OpenAI API with memory and multi-turn conversations. Deploy on a web interface.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Beginner</div>
+                    <h3>🖼️ Image Generator</h3>
+                    <p>Create a web app that generates images using DALL-E or Stable Diffusion API with customizable prompts.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Intermediate</div>
+                    <h3>📚 Document QA System</h3>
+                    <p>Build a RAG system that answers questions about custom documents. Use embeddings and vector databases.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Intermediate</div>
+                    <h3>💬 Custom Chatbot</h3>
+                    <p>Fine-tune a smaller LLM on your own data using LoRA. Deploy as an API with rate limiting.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Intermediate</div>
+                    <h3>🤖 AI Code Assistant</h3>
+                    <p>Create an intelligent code generator that understands context and generates production-ready code snippets.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Advanced</div>
+                    <h3>🦾 Multi-Agent System</h3>
+                    <p>Build autonomous agents that collaborate to solve complex tasks. Implement planning, reasoning, and tool use.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Advanced</div>
+                    <h3>🔍 Search Engine</h3>
+                    <p>Create a semantic search engine that understands intent. Index documents and retrieve relevant results using embeddings.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Advanced</div>
+                    <h3>📊 Analytics Platform</h3>
+                    <p>Build an AI system that analyzes user behavior, generates insights, and provides recommendations at scale.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESOURCES SECTION -->
+        <section class="section" id="resources">
+            <div class="section-title">
+                <div class="section-icon">📖</div>
+                <span>Learning Resources</span>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">🎓</div>
+                    <h3>Online Courses</h3>
+                    <p><strong>DeepLearning.AI</strong> - Short courses on LLMs, Prompt Engineering, and LangChain</p>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h3>Books</h3>
+                    <p><strong>"Building LLM Applications"</strong> by Ollama team, <strong>"Machine Learning Yearbook"</strong> by researchers</p>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🔬</div>
+                    <h3>Research Papers</h3>
+                    <p><strong>Attention is All You Need</strong>, <strong>BERT</strong>, <strong>GPT series</strong> - Read on ArXiv</p>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🛠️</div>
+                    <h3>Frameworks & Tools</h3>
+                    <p><strong>LangChain</strong>, <strong>LlamaIndex</strong>, <strong>HuggingFace</strong>, <strong>OpenAI API</strong>, <strong>Anthropic Claude</strong></p>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">💬</div>
+                    <h3>Communities</h3>
+                    <p><strong>Hugging Face Discord</strong>, <strong>r/MachineLearning</strong>, <strong>AI/ML Twitter</strong>, <strong>LocalLLM Discord</strong></p>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🎯</div>
+                    <h3>Practice Platforms</h3>
+                    <p><strong>Kaggle Competitions</strong>, <strong>LeetCode Problems</strong>, <strong>GitHub Projects</strong>, <strong>Personal Projects</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRO TIPS SECTION -->
+        <section class="section" id="tips">
+            <div class="section-title">
+                <div class="section-icon">💡</div>
+                <span>Pro Tips & Best Practices</span>
+            </div>
+
+            <div class="learning-path">
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🎯 Stay Updated</span>
+                    </div>
+                    <p>The GenAI space moves incredibly fast. Subscribe to newsletters (Import AI, The Batch), follow researchers on Twitter, and read ArXiv papers weekly. Set aside 2-3 hours weekly for learning.</p>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">💼 Build Projects Continuously</span>
+                    </div>
+                    <p>Don't just consume content. Build projects that solve real problems. Start small (chatbot), then gradually increase complexity. Share your projects on GitHub to build your portfolio.</p>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🔧 Understand the Fundamentals</span>
+                    </div>
+                    <p>Don't skip math. Understand backpropagation, attention mechanisms, and loss functions. This helps you debug issues and innovate beyond basic usage.</p>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🚀 Ship and Iterate</span>
+                    </div>
+                    <p>Deploy your models early. Don't wait for perfection. Collect real-world feedback, monitor performance, and iterate. This is how real AI products are built.</p>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🤝 Collaborate & Network</span>
+                    </div>
+                    <p>Join AI communities, contribute to open-source projects, attend meetups/conferences. Collaborate with others. Some of the best innovations come from collaboration.</p>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">⚖️ Think About Ethics & Safety</span>
+                    </div>
+                    <p>Consider bias, fairness, transparency, and potential harms of your AI systems. Build with responsibility. This is increasingly important and valued in the industry.</p>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">📊 Experiment Systematically</span>
+                    </div>
+                    <p>Keep detailed logs of experiments, parameters, and results. Use tools like Weights & Biases. This helps you track progress and share learnings with teams.</p>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header">
+                        <span class="path-title">🎓 Go Deep When It Matters</span>
+                    </div>
+                    <p>Focus your deep learning efforts on areas that will impact your projects most. You don't need to master everything - become expert in your specialization.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Phase Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🚀 GenAI Developer Roadmap v1.0 | Stay curious, keep learning, and build amazing things with AI</p>
+    </footer>
+
+    <script>
+        // ===== STATE MANAGEMENT =====
+        const state = {
+            currentSection: 'roadmap',
+            expandedPhases: new Set(),
+            isDarkMode: true,
+            progressValue: 0
+        };
+
+        // ===== DOM ELEMENTS =====
+        const elements = {
+            sections: document.querySelectorAll('.section'),
+            navItems: document.querySelectorAll('.nav-item'),
+            phaseToggles: document.querySelectorAll('.phase-toggle'),
+            phases: document.querySelectorAll('.phase'),
+            themeToggle: document.getElementById('themeToggle'),
+            expandAll: document.getElementById('expandAll'),
+            progressFill: document.getElementById('progressFill'),
+            modal: document.getElementById('detailModal'),
+            modalClose: document.querySelector('.modal-close'),
+            modalBody: document.getElementById('modalBody')
+        };
+
+        // ===== THEME TOGGLE =====
+        function toggleTheme() {
+            state.isDarkMode = !state.isDarkMode;
+            document.body.classList.toggle('light-mode');
+            elements.themeToggle.textContent = state.isDarkMode ? '🌙 Dark Mode' : '☀️ Light Mode';
+            localStorage.setItem('theme', state.isDarkMode ? 'dark' : 'light');
+        }
+
+        // ===== SECTION NAVIGATION =====
+        function switchSection(sectionId) {
+            state.currentSection = sectionId;
+            
+            elements.sections.forEach(section => section.classList.remove('active'));
+            elements.navItems.forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            updateProgress();
+        }
+
+        // ===== PHASE EXPANSION =====
+        function togglePhase(button) {
+            const phase = button.closest('.phase');
+            phase.classList.toggle('expanded');
+            updateProgress();
+        }
+
+        function expandAllPhases() {
+            const allExpanded = Array.from(elements.phases).every(p => p.classList.contains('expanded'));
+            
+            elements.phases.forEach(phase => {
+                if (allExpanded) {
+                    phase.classList.remove('expanded');
+                } else {
+                    phase.classList.add('expanded');
+                }
+            });
+            
+            elements.expandAll.textContent = allExpanded ? '⬇️ Expand All' : '⬆️ Collapse All';
+            updateProgress();
+        }
+
+        // ===== PROGRESS TRACKING =====
+        function updateProgress() {
+            const expandedCount = document.querySelectorAll('.phase.expanded').length;
+            const totalPhases = elements.phases.length;
+            const progress = (expandedCount / totalPhases) * 100;
+            elements.progressFill.style.width = progress + '%';
+            state.progressValue = Math.round(progress);
+        }
+
+        // ===== MODAL MANAGEMENT =====
+        function openModal(content) {
+            elements.modalBody.innerHTML = content;
+            elements.modal.classList.add('active');
+        }
+
+        function closeModal() {
+            elements.modal.classList.remove('active');
+        }
+
+        // ===== EVENT LISTENERS =====
+        function initEventListeners() {
+            // Theme toggle
+            elements.themeToggle.addEventListener('click', toggleTheme);
+
+            // Section navigation
+            elements.navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const sectionId = item.getAttribute('data-section');
+                    switchSection(sectionId);
+                });
+            });
+
+            // Phase toggles
+            elements.phaseToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    togglePhase(toggle);
+                });
+            });
+
+            // Expand all
+            elements.expandAll.addEventListener('click', expandAllPhases);
+
+            // Modal close
+            elements.modalClose.addEventListener('click', closeModal);
+            elements.modal.addEventListener('click', (e) => {
+                if (e.target === elements.modal) closeModal();
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'd' && e.ctrlKey) {
+                    e.preventDefault();
+                    toggleTheme();
+                }
+            });
+        }
+
+        // ===== INITIALIZE =====
+        function init() {
+            // Load theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                state.isDarkMode = false;
+                document.body.classList.add('light-mode');
+                elements.themeToggle.textContent = '☀️ Light Mode';
+            }
+
+            // Add smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+
+            // Initialize event listeners
+            initEventListeners();
+
+            // Set initial progress
+            updateProgress();
+
+            // Add some initial animation delay to phases
+            elements.phases.forEach((phase, index) => {
+                phase.style.animation = `slideUp 0.5s ease ${index * 0.1}s both`;
+            });
+        }
+
+        // ===== KEYBOARD SHORTCUTS HINT =====
+        console.log('%c🚀 GenAI Developer Roadmap', 'font-size: 20px; font-weight: bold; color: #667eea;');
+        console.log('%cKeyboard Shortcuts:', 'font-size: 14px; font-weight: bold;');
+        console.log('%cCtrl+D: Toggle Dark/Light Mode\nESC: Close Modal', 'font-size: 12px;');
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
